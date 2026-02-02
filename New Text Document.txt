@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just One Question ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 350px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 24px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      font-size: 18px;
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #333;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="glue.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Do you love me? 💖</h1>
+  <p>Please be honest 🥺</p>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+</div>
+
+<script>
+  const noTexts = [
+    "Are you sure? 😐",
+    "Really sure? 🤨",
+    "Think again 🥲",
+    "Don’t break my heart 💔",
+    "Last chance 😭"
+  ];
+
+  let index = 0;
+  let scale = 1;
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const music = document.getElementById("bgMusic");
+
+  // No button logic
+  noBtn.onclick = () => {
+    scale += 0.2;
+    yesBtn.style.transform = `scale(${scale})`;
+    noBtn.textContent = noTexts[index % noTexts.length];
+    index++;
+  };
+
+  // Yes button logic
+  yesBtn.onclick = () => {
+    // Play the music on click
+    music.play().catch(err => console.log("Audio play failed:", err));
+
+    // Replace card content
+    document.body.innerHTML = "<h1 style='color:white;'>I knew it 💕</h1>";
+
+    // Create floating hearts
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+    }
+  };
+</script>
+
+</body>
+</html>
